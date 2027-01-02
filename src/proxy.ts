@@ -9,6 +9,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the login page and static assets
-  matcher: ["/((?!login|_next/static|_next/image|favicon.ico|icon.*|.*\\.(?:svg|png|jpg|ico|webp)$).*)"],
+  // Everything except the login page, static assets and /api (API routes check their own Bearer token)
+  matcher: ["/((?!login|api/|_next/static|_next/image|favicon.ico|icon.*|.*\\.(?:svg|png|jpg|ico|webp)$).*)"],
 };
